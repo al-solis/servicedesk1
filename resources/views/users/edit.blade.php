@@ -101,22 +101,27 @@
                 <div
                     class="p-4 mb-4 bg-white border border-gray-200 rounded-lg shadow-sm 2xl:col-span-2 dark:border-gray-700 sm:p-6 dark:bg-gray-800">
                     <h3 class="mb-4 text-xl font-semibold dark:text-white">Password information</h3>
-                    <form action="{{ route('password.update') }}" method="POST">
+                    {{-- <form action="{{ route('password.update') }}" method="POST"> --}}
+                    <form action="{{ route('users.password.update', $users->id) }}" method="POST">
                         @csrf
                         @method('PUT')
 
                         <div class="grid grid-cols-6 gap-6">
-                            <div class="col-span-6 sm:col-span-3">
-                                {{-- <label for="current_password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Current password</label>
+
+                            @if (!Auth()->user()->isAdmin())
+                                <div class="col-span-6 sm:col-span-3">
+                                    {{-- <label for="current_password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Current password</label>
                             <input type="password" name="current_password" id="current_password" 
                             {{-- value="{{ old('fname', $users->password) }}"  --}}
-                                {{-- class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="••••••••" required> --}}
-                                <x-input-label for="update_password_current_password" :value="__('Current Password')" />
-                                <x-text-input id="update_password_current_password" name="current_password" type="password"
-                                    class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                    autocomplete="current-password" />
-                                <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
-                            </div>
+                                    {{-- class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="••••••••" required> --}}
+                                    <x-input-label for="update_password_current_password" :value="__('Current Password')" />
+                                    <x-text-input id="update_password_current_password" name="current_password"
+                                        type="password"
+                                        class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                        autocomplete="current-password" />
+                                    <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
+                                </div>
+                            @endif
                             <div class="col-span-6 sm:col-span-3">
                                 {{-- <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">New password</label>
                             <input data-popover-target="popover-password" data-popover-placement="bottom" type="password" id="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="••••••••" required> --}}

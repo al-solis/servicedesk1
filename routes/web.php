@@ -20,6 +20,7 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\WhatsAppController;
 use App\Http\Controllers\TwilioController;
 use App\Http\Controllers\TelegramLinkController;
+use App\Http\Controllers\Auth\PasswordController;
 
 
 Route::get('/whatsapp/webhook', [WhatsAppController::class, 'verify']);
@@ -48,6 +49,8 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/ticket-images/{image}', [TicketController::class, 'deleteImage'])->name('ticket-images.destroy');
 
     Route::resource('categories', CategoryController::class)->except(['destroy']);
+    Route::put('/users/{user}/password', [PasswordController::class, 'update'])
+        ->name('users.password.update');
     Route::resource('users', UserController::class)->except(['destroy']);
     Route::post('/users/upload-profile/{id}', [UserController::class, 'uploadPicture'])->name('users.uploadPicture');
     Route::delete('/users/delete-picture/{id}', [UserController::class, 'deletePicture'])->name('users.deletePicture');

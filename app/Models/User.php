@@ -75,5 +75,10 @@ class User extends Authenticatable
     {
         return $this->hasOne(TelegramAccount::class);
     }
+
+    public function isAdmin(): bool
+    {
+        return $this->usertype === 'Administrator';
+    }
 }
 
